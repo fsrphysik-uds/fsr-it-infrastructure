@@ -1,0 +1,68 @@
+# Grundausstattung, die Oppenheimer und Gauss gemeinsam haben.
+#
+# Was der Debian-Installer bereits einrichtet (Rechnername, /etc/hosts,
+# Zeitzone, Tastaturlayout), wird hier bewusst nicht wiederholt.
+# Alles, was sich zwischen den Rechnern unterscheidet (Paketquellen,
+# Neustart nach Updates, journald), liegt in der Rolle des jeweiligen Rechners.
+
+# =============================================================================
+# 1. PAKETVERWALTUNG
+# =============================================================================
+
+- name: Update package index
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  become: true
+
+# Einige Werkzeuge überschneiden sich funktional, werden aber bewusst
+# parallel installiert, um unterschiedliche Admin-Präferenzen abzudecken.
+- name: Install base packages
+  ansible.builtin.apt:
+    name:
+      # Netzwerk und Diagnostik
+      - curl
+      - bind9-dnsutils
+      - traceroute
+      - tcpdump
+      - netcat-openbsd
+
+      # Texteditoren
+      - vim
+      - nano
+
+      # Versionsverwaltung und Datenverarbeitung
+      - git
+      - jq
+
+      # Systemüberwachung
+      - btop
+      - htop
+
+      # Dateiverwaltung
+      - rsync
+      - tree
+
+      # Terminalwerkzeuge
+      - tmux
+
+      # Systemwartung und Sicherheitsupdates
+      - needrestart
+      - unattended-upgrades
+    state: present
+  become: true
+
+# =============================================================================
+# 2. AUTOMATISCHE UPDATES
+# =============================================================================
+
+# Schaltet die täglichen automatischen Updates ein. Welche Updates eingespielt
+# werden und ob danach neu gestartet wird, legt die Rolle des Rechners fest.
+- name: Enable automatic updates
+  ansible.builtin.copy:
+    src: 20auto-upgrades
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+  become: true

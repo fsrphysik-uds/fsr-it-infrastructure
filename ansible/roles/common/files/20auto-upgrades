@@ -1,0 +1,4 @@
+// Verwaltet mit Ansible (Rolle common).
+// Paketlisten täglich aktualisieren und Updates automatisch einspielen.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
