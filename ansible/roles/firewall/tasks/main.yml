@@ -1,0 +1,47 @@
+# Firewall mit nftables, auf Oppenheimer und Gauss gleich.
+# Portöffnungen werden vom jeweiligen Dienst durch eine Datei in
+# "/etc/nftables.conf.d/" geregelt
+- name: Install nftables
+  ansible.builtin.apt:
+    name: nftables
+    state: present
+  become: true
+
+- name: Create nftables drop-in directory
+  ansible.builtin.file:
+    path: /etc/nftables.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Install base rules
+  ansible.builtin.copy:
+    src: 00-base.conf
+    dest: /etc/nftables.conf.d/00-base.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: nft -c -f %s
+  become: true
+  notify: Reload nftables
+
+# Ersetzt die Vorgabe von Debian, die mit "flush ruleset" beginnt.
+- name: Install main configuration file
+  ansible.builtin.copy:
+    src: nftables.conf
+    dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: nft -c -f %s
+  become: true
+  notify: Reload nftables
+
+- name: Enable and start nftables
+  ansible.builtin.systemd_service:
+    name: nftables
+    enabled: true
+    state: started
+  become: true
