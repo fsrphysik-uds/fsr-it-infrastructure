@@ -1,5 +1,12 @@
 ---
 
 # Ersteinrichtung & Konfiguration des Arbeitsrechners Oppenheimer
+#
+# Aufruf aus dem Ordner ansible/ (das sudo-Passwort wird abgefragt):
+#   ansible-playbook playbooks/oppenheimer_setup.yml
 
 - name: Basiskonfiguration
+  hosts: oppenheimer
+  roles:
+    - common
+    - firewall
