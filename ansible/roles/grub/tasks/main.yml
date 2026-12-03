@@ -1,0 +1,19 @@
+# Existiert auf einem frischen Debian nicht unbedingt.
+- name: Create GRUB drop-in directory
+  ansible.builtin.file:
+    path: /etc/default/grub.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Configure GRUB for quiet boot
+  ansible.builtin.copy:
+    src: 50-quiet-boot.cfg
+    dest: /etc/default/grub.d/50-quiet-boot.cfg
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Update grub
