@@ -1,0 +1,8 @@
+- name: Configure automatic reboot after updates
+  ansible.builtin.copy:
+    src: 52unattended-upgrades-local
+    dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    owner: root
+    group: root
+    mode: "0644"
+  become: true

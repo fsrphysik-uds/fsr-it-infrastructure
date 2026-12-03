@@ -1,0 +1,7 @@
+// Verwaltet mit Ansible (Rolle oppenheimer).
+//
+// Neustart nach automatischen Updates, wenn ein Update ihn erfordert
+// (z. B. Kernel). Neu gestartet wird auch, wenn jemand angemeldet ist.
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
