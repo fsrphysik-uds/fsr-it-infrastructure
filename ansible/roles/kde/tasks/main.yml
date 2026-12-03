@@ -1,0 +1,132 @@
+# KDE Plasma auf Oppenheimer.
+#
+# Die Einstellungen des FSR sind systemweit gesetzt, da das Home von
+# fsrphysik nach jedem Neustart leer ist (Rolle users). Was mit [$i] gesperrt
+# ist, können Benutzer nicht ändern. Eigene Dateien liegen unter
+# /usr/local/share, getrennt von den Dateien der Debian-Pakete.
+
+- name: Install packages
+  ansible.builtin.apt:
+    name:
+      # KDE-Basis
+      - plasma-desktop
+      - plasma-login-manager
+      - kio-extras
+      - kscreen
+      - powerdevil
+      - systemsettings
+      - xdg-desktop-portal-kde
+      - accountsservice
+
+      # Systemabschnitt: Lautstärke, Netzwerk
+      - plasma-pa
+      - pipewire-audio
+      - plasma-nm
+
+      # Programme für die reguläre Desktopnutzung
+      - dolphin
+      - kate
+      - mpv
+      - gwenview
+      - okular
+      - ark
+      - kde-spectacle
+      - kcalc
+      - libreoffice
+      - libreoffice-qt6
+      - libreoffice-l10n-de
+      - skanpage
+      - hunspell-de-de
+
+      # Terminal
+      - alacritty
+
+      # Legt die Standardordner (Schreibtisch, Downloads, ...) beim Login an
+      - xdg-user-dirs
+    state: present
+    install_recommends: false
+  become: true
+
+# Startet den Anmeldebildschirm ab dem nächsten Neustart.
+- name: Enable Plasma Login Manager
+  ansible.builtin.systemd_service:
+    name: plasmalogin
+    enabled: true
+  become: true
+
+- name: Configure Plasma Login Manager
+  ansible.builtin.copy:
+    src: plasmalogin.conf
+    dest: /etc/plasmalogin.conf
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+# Systemweite Einstellungen und Sperren für KDE, siehe files/xdg/.
+- name: Install KDE settings in /etc/xdg
+  ansible.builtin.copy:
+    src: xdg/
+    dest: /etc/xdg/
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+# Plasma wählt je nach Farbschema images/ (hell) oder images_dark/ (dunkel).
+- name: Install wallpaper
+  ansible.builtin.copy:
+    src: wallpaper/FSR
+    dest: /usr/local/share/wallpapers/
+    owner: root
+    group: root
+    directory_mode: "0755"
+    mode: "0644"
+  become: true
+
+# Eigenes Global Theme: Breeze Dark mit FSR-Leiste und Hintergrundbild.
+- name: Install global theme
+  ansible.builtin.copy:
+    src: look-and-feel/de.fsrphysik.desktop
+    dest: /usr/local/share/plasma/look-and-feel/
+    owner: root
+    group: root
+    directory_mode: "0755"
+    mode: "0644"
+  become: true
+
+- name: Bind Ctrl+Alt+T to Alacritty
+  ansible.builtin.copy:
+    src: terminal-alacritty.desktop
+    dest: /usr/local/share/kglobalaccel/terminal-alacritty.desktop
+    owner: root
+    group: root
+    directory_mode: "0755"
+    mode: "0644"
+  become: true
+
+# =============================================================================
+# AVATAR VON FSRPHYSIK
+# =============================================================================
+
+# Das Home von fsrphysik ist temporär, daher liegt das Bild bei AccountsService.
+- name: Install avatar of fsrphysik
+  ansible.builtin.copy:
+    src: fsrphysik-avatar.png
+    dest: /var/lib/AccountsService/icons/fsrphysik
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+# force: false, da accounts-daemon die Datei selbst um weitere Werte ergänzt
+# (z. B. die zuletzt gewählte Sitzung). Ansible legt sie nur einmal an.
+- name: Assign avatar to fsrphysik
+  ansible.builtin.copy:
+    src: accountsservice-fsrphysik
+    dest: /var/lib/AccountsService/users/fsrphysik
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  become: true

@@ -1,0 +1,5 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Verlauf von KRunner weder anzeigen noch speichern
+[General][$i]
+historyBehavior=Disabled

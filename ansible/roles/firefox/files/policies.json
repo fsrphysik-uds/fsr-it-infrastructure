@@ -1,0 +1,61 @@
+{
+  "policies": {
+    "DisableFirefoxAccounts": true,
+    "DisableFirefoxStudies": true,
+    "DisableTelemetry": true,
+    "DisablePasswordReveal": true,
+    "OfferToSaveLogins": false,
+    "PasswordManagerEnabled": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+    "DisableFormHistory": true,
+    "HttpsOnlyMode": "force_enabled",
+    "DisableSetDesktopBackground": true,
+    "DontCheckDefaultBrowser": true,
+    "DisplayBookmarksToolbar": "always",
+    "Homepage": {
+      "URL": "https://www.startpage.com/",
+      "StartPage": "homepage"
+    },
+    "SearchEngines": {
+      "Add": [
+        {
+          "Name": "Startpage",
+          "URLTemplate": "https://www.startpage.com/sp/search?query={searchTerms}",
+          "Method": "GET",
+          "IconURL": "https://www.startpage.com/favicon.ico"
+        }
+      ],
+      "Default": "Startpage"
+    },
+    "ManagedBookmarks": [
+      { "toplevel_name": "FSR Physik" },
+      {
+        "name": "Fachschafts-Mail",
+        "url": "https://outlook.cloud.microsoft/mail/fachschaft@physik.uni-saarland.de"
+      },
+      {
+        "name": "Fachschafts-Website",
+        "url": "https://www.uni-saarland.de/fachrichtung/physik/studium-promotion/fachschaft-physik.html"
+      },
+      {
+        "name": "Fachschafts-Archiv",
+        "url": "https://archiv.gauss.fs.uni-saarland.de"
+      }
+    ],
+    "Preferences": {
+      "browser.translations.enable": { "Value": false, "Status": "locked" }
+    },
+    "SanitizeOnShutdown": {
+      "Cache": true,
+      "Cookies": true,
+      "Downloads": true,
+      "FormData": true,
+      "History": true,
+      "Sessions": true,
+      "SiteSettings": true,
+      "OfflineApps": true,
+      "Locked": true
+    }
+  }
+}

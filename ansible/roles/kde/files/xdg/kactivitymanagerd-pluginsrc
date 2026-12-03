@@ -1,0 +1,6 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Keine geöffneten Dokumente und Programme protokollieren
+# (0 = alle, 1 = nur bestimmte, 2 = keine)
+[Plugin-org.kde.ActivityManager.Resources.Scoring][$i]
+what-to-remember=2

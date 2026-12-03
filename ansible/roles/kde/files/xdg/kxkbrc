@@ -1,0 +1,6 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Nur deutsches Tastaturlayout. Use=true: Plasma verwendet die Layoutliste.
+[Layout][$i]
+Use=true
+LayoutList=de

@@ -1,0 +1,6 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Keine Passwörter im gemeinsamen Konto speichern, kein Einrichtungsassistent
+[Wallet][$i]
+Enabled=false
+First Use=false

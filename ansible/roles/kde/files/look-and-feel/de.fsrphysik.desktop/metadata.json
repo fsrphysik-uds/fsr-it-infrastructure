@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "de.fsrphysik.desktop",
+        "Name": "FSR Physik",
+        "Description": "Breeze Dark mit FSR-Leiste und -Hintergrundbild",
+        "License": "MIT"
+    },
+    "X-Plasma-APIVersion": "2"
+}

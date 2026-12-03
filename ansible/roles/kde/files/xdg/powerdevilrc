@@ -1,0 +1,12 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Nur das Profil "AC", der Rechner hat keinen Akku. Zeiten in Sekunden.
+# Aktionen (powerdevilenums.h): 1 = Standby, 8 = Herunterfahren.
+[AC][Display][$i]
+TurnOffDisplayWhenIdle=true
+TurnOffDisplayIdleTimeoutSec=600
+
+[AC][SuspendAndShutdown][$i]
+AutoSuspendAction=1
+AutoSuspendIdleTimeoutSec=1200
+PowerButtonAction=8

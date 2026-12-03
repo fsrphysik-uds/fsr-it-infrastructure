@@ -1,0 +1,10 @@
+# Verwaltet mit Ansible (Rolle kde).
+# Standard-Tastenkombination Strg+Alt+T für das Terminal. kglobalaccel liest
+# keine Voreinstellungen aus /etc/xdg, sucht aber in .../share/kglobalaccel
+# nach Desktop-Dateien mit X-KDE-Shortcuts.
+[Desktop Entry]
+Type=Application
+Name=Alacritty
+Exec=alacritty
+Icon=Alacritty
+X-KDE-Shortcuts=Ctrl+Alt+T

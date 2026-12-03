@@ -1,0 +1,26 @@
+# Firefox ESR mit systemweiten Richtlinien.
+- name: Install Firefox
+  ansible.builtin.apt:
+    name:
+      - firefox-esr
+      - firefox-esr-l10n-de
+    state: present
+  become: true
+
+- name: Create Firefox policies directory
+  ansible.builtin.file:
+    path: /etc/firefox/policies
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Set Firefox policies
+  ansible.builtin.copy:
+    src: policies.json
+    dest: /etc/firefox/policies/policies.json
+    owner: root
+    group: root
+    mode: "0644"
+  become: true

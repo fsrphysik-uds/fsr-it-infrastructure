@@ -1,0 +1,5 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Nie die Programme der vorherigen Sitzung wiederherstellen
+[General][$i]
+loginMode=emptySession

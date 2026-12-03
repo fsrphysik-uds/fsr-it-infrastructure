@@ -1,0 +1,6 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Fensterdekoration
+[org.kde.kdecoration2]
+library[$i]=org.kde.breeze
+theme[$i]=Breeze

@@ -1,0 +1,8 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# NumLock beim Start von Plasma: 0 = an, 1 = aus, 2 = unverändert
+[Keyboard]
+NumLock[$i]=0
+
+[Mouse]
+cursorTheme[$i]=breeze_cursors

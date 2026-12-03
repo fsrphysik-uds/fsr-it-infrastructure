@@ -1,0 +1,15 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Bildschirm nach 5 Minuten sperren, entsperren nur mit Passwort
+[Daemon][$i]
+Autolock=true
+Timeout=5
+LockOnResume=true
+RequirePassword=true
+
+# Hintergrundbild des Sperrbildschirms
+[Greeter][$i]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General][$i]
+Image=file:///usr/local/share/wallpapers/FSR/

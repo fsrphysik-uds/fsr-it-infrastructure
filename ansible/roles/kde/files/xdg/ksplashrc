@@ -1,0 +1,5 @@
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+
+# Ladebildschirm nach der Anmeldung
+[KSplash]
+Theme[$i]=org.kde.breeze.desktop
