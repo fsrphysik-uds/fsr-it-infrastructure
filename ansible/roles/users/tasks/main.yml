@@ -34,6 +34,14 @@
     password_expire_min: 99999
   become: true
 
+# Temporäres Home: /home/fsrphysik liegt im Arbeitsspeicher (tmpfs)
+- name: Mount home of fsrphysik as tmpfs
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    regexp: '^tmpfs\s+/home/fsrphysik\s'
+    line: "tmpfs /home/fsrphysik tmpfs size=2G,mode=0700,uid=fsrphysik,gid=fsrphysik,nosuid,nodev 0 0"
+  become: true
+
 - name: Set fish as shell for adminfsr
   ansible.builtin.user:
     name: adminfsr
