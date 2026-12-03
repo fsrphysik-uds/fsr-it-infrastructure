@@ -95,13 +95,21 @@
     mode: "0644"
   become: true
 
+- name: Create kglobalaccel if not existant
+  ansible.builtin.file:
+    path: /usr/local/share/kglobalaccel
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
 - name: Bind Ctrl+Alt+T to Alacritty
   ansible.builtin.copy:
     src: terminal-alacritty.desktop
     dest: /usr/local/share/kglobalaccel/terminal-alacritty.desktop
     owner: root
     group: root
-    directory_mode: "0755"
     mode: "0644"
   become: true
 
