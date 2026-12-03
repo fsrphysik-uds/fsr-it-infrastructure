@@ -5,6 +5,25 @@
     state: present
   become: true
 
+# Gilt für alle Benutzer; eine eigene config.fish kann es überschreiben.
+- name: Create fish configuration directory
+  ansible.builtin.file:
+    path: /etc/fish/conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Disable fish greeting
+  ansible.builtin.copy:
+    src: no-greeting.fish
+    dest: /etc/fish/conf.d/no-greeting.fish
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
 # password_expire_min: Gemeinsames Konto, die Mitglieder dürfen das Passwort
 # nicht selbst ändern.
 - name: Create shared account fsrphysik
