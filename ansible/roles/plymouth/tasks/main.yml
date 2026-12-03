@@ -1,5 +1,5 @@
 # "splash"-Parameter in GRUB config zeigt Plymouth beim Bootvorgang
-# desktop-base wird installiert, um das Debian-Plymouth-Theme zu erhalten
+# desktop-base liefert das Debian-Logo für das Theme spinner
 - name: Install Plymouth and Debian theme
   ansible.builtin.apt:
     name:
@@ -9,3 +9,13 @@
     state: present
     install_recommends: false
   become: true
+
+- name: Set Plymouth theme to spinner
+  ansible.builtin.copy:
+    src: plymouthd.conf
+    dest: /etc/plymouth/plymouthd.conf
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Update initramfs

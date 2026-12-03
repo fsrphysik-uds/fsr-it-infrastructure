@@ -1,0 +1,4 @@
+# Theme und Bilder müssen in der initramfs liegen, sonst fehlt der Startbildschirm.
+- name: Update initramfs
+  ansible.builtin.command: update-initramfs -u
+  become: true
