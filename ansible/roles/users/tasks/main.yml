@@ -1,0 +1,22 @@
+# Benutzerkonten auf Oppenheimer.
+- name: Install fish
+  ansible.builtin.apt:
+    name: fish
+    state: present
+  become: true
+
+# password_expire_min: Gemeinsames Konto, die Mitglieder dürfen das Passwort
+# nicht selbst ändern.
+- name: Create shared account fsrphysik
+  ansible.builtin.user:
+    name: fsrphysik
+    comment: Fachschaftsrat Physik
+    shell: /usr/bin/fish
+    password_expire_min: 99999
+  become: true
+
+- name: Set fish as shell for adminfsr
+  ansible.builtin.user:
+    name: adminfsr
+    shell: /usr/bin/fish
+  become: true
