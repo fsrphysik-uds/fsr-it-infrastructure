@@ -1,0 +1,20 @@
+# Verwaltet mit Ansible (Rolle tex).
+# Hält die LaTeX-Vorlagen des FSR aktuell: "git pull" aus dem GitHub-Repo,
+# danach den Index von TeX neu erzeugen, damit auch neue Dateien gefunden
+# werden. Gestartet von update-fsr-templates.timer.
+
+[Unit]
+Description=Aktualisieren der LaTeX-Vorlagen des FSR
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/git -C /usr/local/share/texmf/tex/latex/fsr-latex-templates pull --ff-only
+ExecStartPost=/usr/bin/mktexlsr /usr/local/share/texmf
+
+# Läuft als root, darf aber nur in den texmf-Baum schreiben.
+ProtectSystem=strict
+ReadWritePaths=/usr/local/share/texmf
+PrivateTmp=true
+NoNewPrivileges=true

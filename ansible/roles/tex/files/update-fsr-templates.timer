@@ -1,0 +1,11 @@
+# Verwaltet mit Ansible (Rolle tex).
+
+[Unit]
+Description=Aktualisiere LaTeX-Vorlagen des FSR alle 15 Minuten
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=15min
+
+[Install]
+WantedBy=timers.target

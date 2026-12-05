@@ -1,0 +1,87 @@
+# LaTeX auf Oppenheimer: TeX Live und der Editor Kile.
+
+# texlive-full: vollständige Distribution (mehrere GB), damit keine Pakete fehlen.
+- name: Install TeX Live and Kile
+  ansible.builtin.apt:
+    name:
+      - texlive-full
+      - kile
+      # Rechtschreibprüfung Englisch (Deutsch kommt aus der Rolle kde)
+      - hunspell-en-us
+      # Git wird für LaTeX-Templates benötigt
+      - git
+    state: present
+  become: true
+
+- name: Configure Kile
+  ansible.builtin.copy:
+    src: kilerc
+    dest: /etc/xdg/kilerc
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+- name: Create Sonnet configuration directory
+  ansible.builtin.file:
+    path: /etc/xdg/KDE
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Configure spell checking
+  ansible.builtin.copy:
+    src: Sonnet.conf
+    dest: /etc/xdg/KDE/Sonnet.conf
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+# Erstelle globalen Speicherort für Latex-Templates
+- name: Create global texmf folder
+  ansible.builtin.file:
+    path: /usr/local/share/texmf/tex/latex
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+# Beziehe LaTeX-Templates des FSR von Github
+- name: Get LaTeX-Templates
+  ansible.builtin.git:
+    repo: "https://github.com/fsrphysik-uds/latex-templates"
+    dest: /usr/local/share/texmf/tex/latex/fsr-latex-templates
+    depth: 1
+  become: true
+  notify: Update TeX file index
+
+- name: Install Systemd-Service to update LaTeX-Templates
+  ansible.builtin.copy:
+    src: update-fsr-templates.service
+    dest: /etc/systemd/system/update-fsr-templates.service
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+- name: Install Systemd-Timer to update LaTeX-Templates
+  ansible.builtin.copy:
+    src: update-fsr-templates.timer
+    dest: /etc/systemd/system/update-fsr-templates.timer
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+# daemon_reload: systemd liest neue oder geänderte Unit-Dateien ein.
+- name: Enable and start timer for LaTeX-Templates
+  ansible.builtin.systemd_service:
+    name: update-fsr-templates.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true

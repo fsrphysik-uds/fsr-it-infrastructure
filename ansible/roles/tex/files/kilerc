@@ -1,0 +1,15 @@
+# Verwaltet mit Ansible (Rolle tex). [$i] sperrt den Wert, Benutzer können ihn
+# nicht ändern.
+
+[Tools]
+QuickBuild[$i]=LuaLaTeX+ViewPDF
+LuaLaTeX[$i]=PDF Modern
+
+# Live-Vorschau mit LuaLaTeX, kompiliert beim Speichern in einen temporären
+# Ordner (keine Dateien neben der .tex-Datei).
+[LivePreview]
+livePreviewDefaultTool[$i]=LivePreview-LuaLaTeX
+
+# Hilfsdateien (.aux, .log, .toc, ...) beim Schließen eines Dokuments löschen.
+[Files]
+CleanUpAfterClose[$i]=true

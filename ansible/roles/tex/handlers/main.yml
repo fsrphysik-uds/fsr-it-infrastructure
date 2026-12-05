@@ -1,0 +1,4 @@
+# Neue Dateien in /usr/local/share/texmf findet TeX erst nach neuem Index (ls-R).
+- name: Update TeX file index
+  ansible.builtin.command: mktexlsr /usr/local/share/texmf
+  become: true
