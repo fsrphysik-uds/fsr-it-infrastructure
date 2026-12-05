@@ -1,0 +1,27 @@
+# Drucker und Scanner Unterstützung auf Oppenheimer.
+
+- name: Install printing and scanning
+  ansible.builtin.apt:
+    name:
+      # Druckdienst
+      - cups
+      # Bonjour (mDNS), findet Drucker und Scanner im Netz
+      - avahi-daemon
+      # Drucker in den KDE-Systemeinstellungen
+      - print-manager
+      # Scanner über eSCL (Scannen mit skanpage, Rolle kde)
+      - sane-airscan
+    state: present
+    install_recommends: false
+  become: true
+
+- name: Allow mDNS in firewall
+  ansible.builtin.copy:
+    src: 50-mdns.conf
+    dest: /etc/nftables.conf.d/50-mdns.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: nft -c -f %s
+  become: true
+  notify: Reload nftables
