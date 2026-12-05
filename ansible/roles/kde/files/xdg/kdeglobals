@@ -1,12 +1,12 @@
-# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert, Benutzer können ihn nicht ändern.
+# Verwaltet mit Ansible (Rolle kde). [$i] sperrt den Wert
 
-# Erscheinungsbild: FSR-Look-and-Feel (Breeze Dark), gesperrt
+# Erscheinungsbild: FSR-Look-and-Feel (Leiste, Breeze), gesperrt
 [KDE]
 LookAndFeelPackage[$i]=de.fsrphysik.desktop
 widgetStyle[$i]=Breeze
 
 [General]
-ColorScheme[$i]=BreezeDark
+ColorScheme=BreezeDark
 # Standard-Terminal (z. B. "Terminal hier öffnen" in Dolphin) und -Browser.
 # Stehen bei Plasma hier statt in mimeapps.list.
 TerminalApplication=alacritty
@@ -14,7 +14,7 @@ TerminalService=Alacritty.desktop
 BrowserApplication=firefox-esr.desktop
 
 [Icons]
-Theme[$i]=breeze-dark
+Theme=breeze-dark
 
 # Kiosk: Leiste, Widgets und Hintergrund lassen sich nicht ändern
 [KDE Action Restrictions][$i]
