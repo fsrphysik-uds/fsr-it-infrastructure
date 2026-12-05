@@ -43,6 +43,12 @@
 
       # Legt die Standardordner (Schreibtisch, Downloads, ...) beim Login an
       - xdg-user-dirs
+
+      # Noto-Fonts und Nerd-Font-Symbols um alle möglichen Symbole anzeigen zu können
+      - fonts-noto-core
+      - fonts-hack
+      - fonts-noto-color-emoji
+      - fonts-nerd-symbols
     state: present
     install_recommends: false
   become: true
